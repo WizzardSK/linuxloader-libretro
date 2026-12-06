@@ -18,7 +18,7 @@ LIBS =
 else
 TARGET = build/linuxloader_libretro.so
 LDFLAGS += -shared -Wl,--no-undefined -Wl,--version-script=src/libretro/link.T
-LIBS = -lrt
+LIBS = -lrt -ldl
 endif
 
 SOURCES = src/libretro/linuxloader_libretro.c

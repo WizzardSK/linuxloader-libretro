@@ -43,6 +43,15 @@ with tempfile.TemporaryDirectory() as tmp:
     os.makedirs(f'{out}/fex', exist_ok=True)
     for name in ('FEX', 'FEXServer'):
         shutil.copy2(f'{tmp}/usr/bin/{name}', f'{out}/fex/{name}')
+    # The 32-bit GL thunks: the guest half stands in for the game's libGL.so.1,
+    # the host half (found by FEX as FEX_THUNKHOSTLIBS + "_32") calls the
+    # machine's own libGL, so the game draws on the GPU, not in software
+    os.makedirs(f'{out}/fex/thunks/HostThunks_32', exist_ok=True)
+    os.makedirs(f'{out}/fex/thunks/guest', exist_ok=True)
+    shutil.copy2(f'{tmp}/usr/lib/aarch64-linux-gnu/fex-emu/HostThunks_32/libGL-host.so',
+                 f'{out}/fex/thunks/HostThunks_32/libGL-host.so')
+    shutil.copy2(f'{tmp}/usr/share/fex-emu/GuestThunks_32/libGL-guest.so',
+                 f'{out}/fex/thunks/guest/libGL.so.1')
 
 rootfs = f'{out}/fex-rootfs'
 os.makedirs(rootfs, exist_ok=True)

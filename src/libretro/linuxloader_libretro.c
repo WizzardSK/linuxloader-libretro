@@ -27,6 +27,7 @@
 #define PATH_MAX MAX_PATH
 #endif
 #else
+#include <dlfcn.h>
 #include <fcntl.h>
 #include <signal.h>
 #include <sys/mman.h>
@@ -858,6 +859,32 @@ static bool start_loader(void)
         environ_cb(RETRO_ENVIRONMENT_SET_MESSAGE, &msg);
         return false;
     }
+    /* The game draws through the machine's own GPU when it can: FEX's GL
+     * thunks (fetch-fex.py) stand in for the AppDir's i386 Mesa, the guest
+     * libGL passing each call to the host's libGL. Without them, or without
+     * a host libGL, or with LIBGL_ALWAYS_SOFTWARE=1 set, the i386 Mesa draws
+     * in software as before (several times slower: Ghost Squad Evolution
+     * took about 6 of 8 cores, 2 with the thunks). Probed here, before the
+     * fork, as a dlopen in the forked child of a threaded frontend is not
+     * safe. */
+    char thunk_host[PATH_MAX], thunk_guest[PATH_MAX], probe[PATH_MAX * 2];
+    snprintf(thunk_host, sizeof(thunk_host), "%s/thunks/HostThunks", fexdir);
+    snprintf(thunk_guest, sizeof(thunk_guest), "%s/thunks/guest", fexdir);
+    const char *soft = getenv("LIBGL_ALWAYS_SOFTWARE");
+    bool host_gl = !(soft && !strcmp(soft, "1"));
+    snprintf(probe, sizeof(probe), "%s_32/libGL-host.so", thunk_host);
+    host_gl = host_gl && access(probe, R_OK) == 0;
+    snprintf(probe, sizeof(probe), "%s/libGL.so.1", thunk_guest);
+    host_gl = host_gl && access(probe, R_OK) == 0;
+    if (host_gl)
+    {
+        void *gl = dlopen("libGL.so.1", RTLD_LAZY | RTLD_LOCAL);
+        host_gl = gl != NULL;
+        if (gl)
+            dlclose(gl);
+    }
+    lr_log(RETRO_LOG_INFO, "the game draws %s\n",
+           host_gl ? "on the GPU (FEX GL thunks to the host libGL)" : "in software (the AppDir's i386 Mesa)");
 #endif
     if (access(apprun, X_OK) != 0)
     {
@@ -889,8 +916,16 @@ static bool start_loader(void)
             setenv("LINDBERGH_LIBRETRO_INI", debug_ini, 1);
 #if defined(__aarch64__)
         /* what AppRun sets, for the x86 libraries the guest loads */
-        char libs[PATH_MAX * 2], path[PATH_MAX * 2];
-        snprintf(libs, sizeof(libs), "%s/usr/lib32:%s/usr/lib", root, root);
+        char libs[PATH_MAX * 3], path[PATH_MAX * 2];
+        if (host_gl)
+        {
+            /* the guest thunk is the libGL.so.1 found first; FEX loads its
+             * host half from FEX_THUNKHOSTLIBS + "_32" */
+            snprintf(libs, sizeof(libs), "%s:%s/usr/lib32:%s/usr/lib", thunk_guest, root, root);
+            setenv("FEX_THUNKHOSTLIBS", thunk_host, 1);
+        }
+        else
+            snprintf(libs, sizeof(libs), "%s/usr/lib32:%s/usr/lib", root, root);
         setenv("APP_IMG_ROOT", root, 1);
         setenv("LD_LIBRARY_PATH", libs, 1);
         setenv("FEX_ROOTFS", rootfs, 1);
@@ -900,7 +935,8 @@ static bool start_loader(void)
         setenv("PATH", path, 1);
         /* the AppDir's i386 Mesa has no driver for ARM GPUs (msm and the
          * like): without this, it tried them and the game hung */
-        setenv("LIBGL_ALWAYS_SOFTWARE", "1", 0);
+        if (!host_gl)
+            setenv("LIBGL_ALWAYS_SOFTWARE", "1", 0);
         /* No core dump of a game that crashes: under FEX it has a 256 TB
          * address space, and systemd-coredump then held the disk for
          * minutes, RetroArch hanging in it */

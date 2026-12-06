@@ -2,6 +2,10 @@
 
 What changed in the libretro core of this fork, newest first. Changes that come with a merge of upstream lindbergh-loader are in upstream's own history (`docs/changelog`).
 
+## December 2026
+
+- Linux aarch64: the game draws on the machine's GPU through FEX's 32-bit GL thunks, which come with the core: the game's libGL calls go to the system's own libGL, not to the loader's i386 Mesa in software. Ghost Squad Evolution on a Chromebook took about 6 of 8 cores and was slow; now about 2. A system without a libGL, or with LIBGL_ALWAYS_SOFTWARE=1 set, still draws in software.
+
 ## November 2026
 
 - The core options can be translated: their texts go to libretro's Crowdin project, and the translations come back into the core (`libretro_core_options_intl.h`), shown in RetroArch's language. Until translators add them, the options stay in English.
