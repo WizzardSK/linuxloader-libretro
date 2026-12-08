@@ -1495,31 +1495,31 @@ struct retro_core_options_v2 options_ca = {
 /* RETRO_LANGUAGE_CHS */
 
 #define CATEGORY_VIDEO_LABEL_CHS "视频"
-#define CATEGORY_VIDEO_INFO_0_CHS NULL
+#define CATEGORY_VIDEO_INFO_0_CHS "游戏渲染分辨率与宽屏设置。"
 #define CATEGORY_INPUT_LABEL_CHS "输入"
-#define CATEGORY_INPUT_INFO_0_CHS NULL
+#define CATEGORY_INPUT_INFO_0_CHS "光枪、转向与力反馈设置。"
 #define CATEGORY_AUDIO_LABEL_CHS "音频"
 #define CATEGORY_AUDIO_INFO_0_CHS "声音如何到达RetroArch。"
 #define CATEGORY_DEBUG_LABEL_CHS "调试(重启)"
-#define CATEGORY_DEBUG_INFO_0_CHS NULL
-#define LINUXLOADER_RESOLUTION_LABEL_CHS NULL
-#define LINUXLOADER_RESOLUTION_INFO_0_CHS NULL
+#define CATEGORY_DEBUG_INFO_0_CHS "覆盖游戏自身 linuxloader.ini 的加载器配置项。设为“每游戏 (Per Game)”、“未更改 (Unchanged)”或“已检测 (Detected)”时，将保留加载器原有的设置。"
+#define LINUXLOADER_RESOLUTION_LABEL_CHS "分辨率（需重启）"
+#define LINUXLOADER_RESOLUTION_INFO_0_CHS "加载器可修补并使游戏渲染达到的宽高分辨率。“原生 (Native)”将保留 linuxloader.ini 中的设定。每一帧画面都要经过系统内存传输至 RetroArch，因此过高的分辨率会牺牲性能。警告：将此选项设高于显示器分辨率会导致部分游戏画面异常或无法启动。"
 #define OPTION_VAL_NATIVE_CHS "原生"
 #define OPTION_VAL_1280X720_CHS NULL
 #define OPTION_VAL_1920X1080_CHS NULL
 #define OPTION_VAL_2560X1440_CHS NULL
 #define OPTION_VAL_3840X2160_CHS NULL
 #define OPTION_VAL_5120X2880_CHS NULL
-#define LINUXLOADER_FORCE_WIDESCREEN_LABEL_CHS NULL
-#define LINUXLOADER_FORCE_WIDESCREEN_INFO_0_CHS NULL
-#define LINUXLOADER_TEST_BUTTONS_LABEL_CHS NULL
-#define LINUXLOADER_TEST_BUTTONS_INFO_0_CHS NULL
-#define LINUXLOADER_GUN_AIM_LABEL_CHS NULL
-#define LINUXLOADER_GUN_AIM_INFO_0_CHS NULL
+#define LINUXLOADER_FORCE_WIDESCREEN_LABEL_CHS "强制 16:9（需重启）"
+#define LINUXLOADER_FORCE_WIDESCREEN_INFO_0_CHS "让所有游戏以宽屏运行。可能会导致部分游戏出现画面异常或拉伸。"
+#define LINUXLOADER_TEST_BUTTONS_LABEL_CHS "维护与测试按键"
+#define LINUXLOADER_TEST_BUTTONS_INFO_0_CHS "将双方的 L3 映射为机台的“维护 (Service)”键，R3 映射为“测试 (Test)”键。禁用可防止误触；键盘上的 S 和 T 键保持不变。"
+#define LINUXLOADER_GUN_AIM_LABEL_CHS "光枪瞄准"
+#define LINUXLOADER_GUN_AIM_INFO_0_CHS "控制双人光枪游戏中的瞄准方式。“模拟摇杆 (Analog Stick)”：每位玩家的左摇杆（或方向键）移动准星，R2 开火，R 换弹，L2 为枪身按键，在《死亡之屋 4》中 L 摇晃枪身；《Too Spicy》中 L2 换弹，L 与 R 为踏板；《幽灵小队进化 (Ghost Squad Evolution)》中 L2 为动作 (Action)，L 为切换 (Change)；《史前猎人 (Primeval Hunt)》中 L2 为上膛泵动。“鼠标 (Mouse)”：在每位玩家的端口启用 RetroArch 光枪并跟随鼠标移动；左键开火，右键换弹，中键为枪身按键，将准星移出画面外也会换弹；《幽灵小队进化》中右键为动作，中键为切换；《死亡之屋 4》中右键为枪身按键，中键摇晃枪身；《Too Spicy》中中键为左踏板，右键为右踏板；《史前猎人》中中键上膛泵动，触摸屏则接收鼠标点击。"
 #define OPTION_VAL_STICK_CHS "模拟摇杆"
 #define OPTION_VAL_MOUSE_CHS "鼠标"
-#define LINUXLOADER_GUN_SENSITIVITY_LABEL_CHS NULL
-#define LINUXLOADER_GUN_SENSITIVITY_INFO_0_CHS NULL
+#define LINUXLOADER_GUN_SENSITIVITY_LABEL_CHS "光枪指针灵敏度"
+#define LINUXLOADER_GUN_SENSITIVITY_INFO_0_CHS "在“光枪瞄准”设为“模拟摇杆”时，摇杆移动准星的速度（横向与纵向速度一致）；100% 时将摇杆推到极限，约 1 秒可扫过画面高度。使用鼠标时则直接指向鼠标所在位置。"
 #define OPTION_VAL_50_CHS NULL
 #define OPTION_VAL_60_CHS NULL
 #define OPTION_VAL_70_CHS NULL
@@ -1537,15 +1537,15 @@ struct retro_core_options_v2 options_ca = {
 #define OPTION_VAL_190_CHS NULL
 #define OPTION_VAL_200_CHS NULL
 #define LINUXLOADER_CROSSHAIR_LABEL_CHS "游戏准星显示"
-#define LINUXLOADER_CROSSHAIR_INFO_0_CHS NULL
-#define LINUXLOADER_FFB_RUMBLE_LABEL_CHS NULL
-#define LINUXLOADER_FFB_RUMBLE_INFO_0_CHS NULL
-#define LINUXLOADER_STEERING_LABEL_CHS NULL
-#define LINUXLOADER_STEERING_INFO_0_CHS NULL
+#define LINUXLOADER_CROSSHAIR_INFO_0_CHS "绘制在画面上方的光枪游戏准星：1 号玩家为蓝色，2 号玩家为红色，在对应玩家开始瞄准时显示。"
+#define LINUXLOADER_FFB_RUMBLE_LABEL_CHS "力反馈转手柄震动"
+#define LINUXLOADER_FFB_RUMBLE_INFO_0_CHS "在《OutRun 2 SP SDX》、《头文字 D 4 / 5》和《Hummer》等赛车游戏中，将驱动板的力反馈转换为 1 号玩家手柄的震动。需要启用驱动板模拟，这些游戏可在“调试 > EMULATE_DRIVEBOARD”中设为“每游戏 (Per Game)”以开启。"
+#define LINUXLOADER_STEERING_LABEL_CHS "转向响应"
+#define LINUXLOADER_STEERING_INFO_0_CHS "“线性 (Linear)”：直接使用左摇杆 X 轴原始输入。“对数 (Logarithmic)”：采用中心区域转向幅度较小、向两端逐渐变陡的曲线（类似世嘉 System 32 赛车机台的拨码开关设定），使摇杆转向不易发飘。曲线形状由“转向内区”和“转向效果”决定。"
 #define OPTION_VAL_LINEAR_CHS "线性"
-#define OPTION_VAL_LOGARITHMIC_CHS NULL
-#define LINUXLOADER_STEERING_INNER_LABEL_CHS NULL
-#define LINUXLOADER_STEERING_INNER_INFO_0_CHS NULL
+#define OPTION_VAL_LOGARITHMIC_CHS "对数"
+#define LINUXLOADER_STEERING_INNER_LABEL_CHS "转向内区"
+#define LINUXLOADER_STEERING_INNER_INFO_0_CHS "在对数转向模式下，中心区域所占的转向比例。数值越低，中心附近的操控越平稳。《OutRun 2》搭配“平方 (Square)”设为 20 手感较好，《头文字 D》搭配“立方 (Cubic)”设为 50 手感较好。"
 #define OPTION_VAL_5_CHS NULL
 #define OPTION_VAL_10_CHS NULL
 #define OPTION_VAL_15_CHS NULL
@@ -1555,38 +1555,38 @@ struct retro_core_options_v2 options_ca = {
 #define OPTION_VAL_35_CHS NULL
 #define OPTION_VAL_40_CHS NULL
 #define OPTION_VAL_45_CHS NULL
-#define LINUXLOADER_STEERING_EFFECT_LABEL_CHS NULL
-#define LINUXLOADER_STEERING_EFFECT_INFO_0_CHS NULL
-#define OPTION_VAL_CUBIC_CHS NULL
-#define OPTION_VAL_SQUARE_CHS NULL
+#define LINUXLOADER_STEERING_EFFECT_LABEL_CHS "转向效果"
+#define LINUXLOADER_STEERING_EFFECT_INFO_0_CHS "在对数转向模式下，剩余转向幅度向打满方向的上升斜率。“立方 (Cubic)”较强，“平方 (Square)”较弱。"
+#define OPTION_VAL_CUBIC_CHS "立方体(强)"
+#define OPTION_VAL_SQUARE_CHS "平方 (弱)"
 #define LINUXLOADER_AUDIO_THREAD_LABEL_CHS "独立音频线程 (需重启)"
-#define LINUXLOADER_AUDIO_THREAD_INFO_0_CHS NULL
-#define LINUXLOADER_DEBUG_FREEPLAY_LABEL_CHS NULL
-#define OPTION_VAL_DEFAULT_CHS NULL
-#define LINUXLOADER_DEBUG_TEST_MODE_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_EMULATE_DRIVEBOARD_LABEL_CHS NULL
-#define OPTION_VAL_DEFAULT_LINUXLOADER_DEBUG_EMULATE_DRIVEBOARD_CHS NULL
-#define LINUXLOADER_DEBUG_EMULATE_MOTIONBOARD_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_EMULATE_RIDEBOARD_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_EMULATE_HW210_CARDREADER_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_EMULATE_ID_CARDREADER_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_EMULATE_TOUCHSCREEN_LABEL_CHS NULL
+#define LINUXLOADER_AUDIO_THREAD_INFO_0_CHS "在加载器混音时将声音交由 RetroArch 的音频线程处理，可在游戏掉帧时保持音频节奏。开启后会导致《OutRun 2 SP》的播报语音丢失。"
+#define LINUXLOADER_DEBUG_FREEPLAY_LABEL_CHS "免费游玩 (FREEPLAY)"
+#define OPTION_VAL_DEFAULT_CHS "未更改"
+#define LINUXLOADER_DEBUG_TEST_MODE_LABEL_CHS "测试模式"
+#define LINUXLOADER_DEBUG_EMULATE_DRIVEBOARD_LABEL_CHS "模拟驱动板"
+#define OPTION_VAL_DEFAULT_LINUXLOADER_DEBUG_EMULATE_DRIVEBOARD_CHS "每游戏"
+#define LINUXLOADER_DEBUG_EMULATE_MOTIONBOARD_LABEL_CHS "模拟动感平台板"
+#define LINUXLOADER_DEBUG_EMULATE_RIDEBOARD_LABEL_CHS "模拟骑乘平台板"
+#define LINUXLOADER_DEBUG_EMULATE_HW210_CARDREADER_LABEL_CHS "模拟 HW210 读卡器"
+#define LINUXLOADER_DEBUG_EMULATE_ID_CARDREADER_LABEL_CHS "模拟 ID 读卡器"
+#define LINUXLOADER_DEBUG_EMULATE_TOUCHSCREEN_LABEL_CHS "模拟触摸屏"
 #define LINUXLOADER_DEBUG_REGION_LABEL_CHS "地区"
 #define OPTION_VAL_JP_CHS "日本"
 #define OPTION_VAL_US_CHS "美国"
 #define OPTION_VAL_EX_CHS "导出"
-#define LINUXLOADER_DEBUG_LINDBERGH_COLOUR_LABEL_CHS NULL
+#define LINUXLOADER_DEBUG_LINDBERGH_COLOUR_LABEL_CHS "Lindbergh 色彩模式"
 #define OPTION_VAL_YELLOW_CHS "黄色"
 #define OPTION_VAL_RED_CHS "红色"
 #define OPTION_VAL_BLUE_CHS "蓝色"
 #define OPTION_VAL_SILVER_CHS "银"
 #define OPTION_VAL_REDEX_CHS NULL
-#define LINUXLOADER_DEBUG_DEBUG_MSGS_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_BOOST_RENDER_RES_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_HUMMER_FLICKER_FIX_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_LGJ_RENDER_WITH_MESA_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_DISABLE_BUILTIN_FONT_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_DISABLE_BUILTIN_LOGOS_LABEL_CHS NULL
+#define LINUXLOADER_DEBUG_DEBUG_MSGS_LABEL_CHS "调试信息"
+#define LINUXLOADER_DEBUG_BOOST_RENDER_RES_LABEL_CHS "提升渲染分辨率"
+#define LINUXLOADER_DEBUG_HUMMER_FLICKER_FIX_LABEL_CHS "《Hummer》闪烁修复"
+#define LINUXLOADER_DEBUG_LGJ_RENDER_WITH_MESA_LABEL_CHS "使用 Mesa 渲染 LGJ"
+#define LINUXLOADER_DEBUG_DISABLE_BUILTIN_FONT_LABEL_CHS "禁用内置字体"
+#define LINUXLOADER_DEBUG_DISABLE_BUILTIN_LOGOS_LABEL_CHS "禁用内置徽标"
 #define LINUXLOADER_DEBUG_CPU_FREQ_GHZ_LABEL_CHS NULL
 #define OPTION_VAL_DEFAULT_LINUXLOADER_DEBUG_CPU_FREQ_GHZ_CHS "已检测到"
 #define OPTION_VAL_1_0_CHS NULL
@@ -1598,21 +1598,21 @@ struct retro_core_options_v2 options_ca = {
 #define OPTION_VAL_4_0_CHS NULL
 #define OPTION_VAL_4_5_CHS NULL
 #define OPTION_VAL_5_0_CHS NULL
-#define LINUXLOADER_DEBUG_SKIP_OUTRUN_CABINET_CHECK_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_ID_STEERING_REDUCTION_PERCENTAGE_LABEL_CHS NULL
+#define LINUXLOADER_DEBUG_SKIP_OUTRUN_CABINET_CHECK_LABEL_CHS "跳过《OutRun》机台检测"
+#define LINUXLOADER_DEBUG_ID_STEERING_REDUCTION_PERCENTAGE_LABEL_CHS "《头文字 D》转向减弱百分比"
 #define OPTION_VAL_0_CHS NULL
-#define LINUXLOADER_DEBUG_ID5_CHINESE_LANGUAGE_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_HARLEY_ANALOG_REMAP_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_MJ4_ENABLED_ALL_THE_TIME_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_RAMBO_GUNS_SWITCH_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_PRIMEVAL_HUNT_SCREEN_MODE_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_PRIMEVAL_HUNT_TEST_SCREEN_SINGLE_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_ID_CARDFILE_AUTOLOAD_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_ENABLE_CROSSHAIRS_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_GSEVO_CROSSHAIR_ALWAYS_ON_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_GSEVO_CROSSHAIR_ALWAYS_OFF_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_ENABLE_NETWORK_PATCHES_LABEL_CHS NULL
-#define LINUXLOADER_DEBUG_ABURNER_MOTION_OFF_LABEL_CHS NULL
+#define LINUXLOADER_DEBUG_ID5_CHINESE_LANGUAGE_LABEL_CHS "《头文字 D 5》中文语言"
+#define LINUXLOADER_DEBUG_HARLEY_ANALOG_REMAP_LABEL_CHS "《Harley》模拟摇杆重映射"
+#define LINUXLOADER_DEBUG_MJ4_ENABLED_ALL_THE_TIME_LABEL_CHS "《MJ4》始终启用"
+#define LINUXLOADER_DEBUG_RAMBO_GUNS_SWITCH_LABEL_CHS "《Rambo》枪械切换"
+#define LINUXLOADER_DEBUG_PRIMEVAL_HUNT_SCREEN_MODE_LABEL_CHS "《史前猎人》屏幕模式"
+#define LINUXLOADER_DEBUG_PRIMEVAL_HUNT_TEST_SCREEN_SINGLE_LABEL_CHS "《史前猎人》单屏测试画面"
+#define LINUXLOADER_DEBUG_ID_CARDFILE_AUTOLOAD_LABEL_CHS "《头文字 D》卡片文件自动加载"
+#define LINUXLOADER_DEBUG_ENABLE_CROSSHAIRS_LABEL_CHS "启用准星"
+#define LINUXLOADER_DEBUG_GSEVO_CROSSHAIR_ALWAYS_ON_LABEL_CHS "《幽灵小队进化》准星常亮"
+#define LINUXLOADER_DEBUG_GSEVO_CROSSHAIR_ALWAYS_OFF_LABEL_CHS "《幽灵小队进化》准星常关"
+#define LINUXLOADER_DEBUG_ENABLE_NETWORK_PATCHES_LABEL_CHS "开启_NETWORK_PATCHES"
+#define LINUXLOADER_DEBUG_ABURNER_MOTION_OFF_LABEL_CHS "开启_MOTION_OFF_TITLE"
 
 struct retro_core_option_v2_category option_cats_chs[] = {
     {"video", CATEGORY_VIDEO_LABEL_CHS, CATEGORY_VIDEO_INFO_0_CHS},
@@ -12262,7 +12262,7 @@ struct retro_core_options_v2 options_val = {
 /* RETRO_LANGUAGE_VN */
 
 #define CATEGORY_VIDEO_LABEL_VN NULL
-#define CATEGORY_VIDEO_INFO_0_VN "Độ phân giải mà trò chơi kết xuất hình ảnh và chế độ màn hình rộng."
+#define CATEGORY_VIDEO_INFO_0_VN "Độ phân giải mà trò chơi Dựng hình hình ảnh và chế độ màn hình rộng."
 #define CATEGORY_INPUT_LABEL_VN "Đều khiển"
 #define CATEGORY_INPUT_INFO_0_VN "Các loại súng, hệ thống lái và phản hồi lực."
 #define CATEGORY_AUDIO_LABEL_VN "Âm thanh"
@@ -12270,7 +12270,7 @@ struct retro_core_options_v2 options_val = {
 #define CATEGORY_DEBUG_LABEL_VN "Gỡ lỗi (Khởi động lại)"
 #define CATEGORY_DEBUG_INFO_0_VN "các thiết lập trong tệp linuxloader.ini, được áp dụng ghi đè lên tệp linuxloader.ini của trò chơi. Theo từng trò chơi, Không thay đổi và Tự phát hiện sẽ giữ nguyên thiết lập của trình nạp."
 #define LINUXLOADER_RESOLUTION_LABEL_VN "Độ phân giải (Khởi động lại)"
-#define LINUXLOADER_RESOLUTION_INFO_0_VN "Chiều rộng và chiều cao mà trò chơi có thể kết xuất hình ảnh sau khi được trình nạp điều chỉnh. Nguyên bản giữ nguyên thiết lập trong linuxloader.ini. Mỗi khung hình đều phải đi qua bộ nhớ hệ thống để chuyển đến RetroArch, vì vậy độ phân giải càng cao càng làm giảm tốc độ xử lý. Cảnh báo: đặt tùy chọn này cao hơn độ phân giải màn hình có thể khiến một số trò chơi gặp lỗi hoặc không thể khởi chạy."
+#define LINUXLOADER_RESOLUTION_INFO_0_VN "Chiều rộng và chiều cao mà trò chơi có thể Dựng hình hình ảnh sau khi được trình nạp điều chỉnh. Nguyên bản giữ nguyên thiết lập trong linuxloader.ini. Mỗi khung hình đều phải đi qua bộ nhớ hệ thống để chuyển đến RetroArch, vì vậy độ phân giải càng cao càng làm giảm tốc độ xử lý. Cảnh báo: đặt tùy chọn này cao hơn độ phân giải màn hình có thể khiến một số trò chơi gặp lỗi hoặc không thể khởi chạy."
 #define OPTION_VAL_NATIVE_VN "Nguyên bản"
 #define OPTION_VAL_1280X720_VN NULL
 #define OPTION_VAL_1920X1080_VN NULL
@@ -12349,9 +12349,9 @@ struct retro_core_options_v2 options_val = {
 #define OPTION_VAL_SILVER_VN "Bạc"
 #define OPTION_VAL_REDEX_VN NULL
 #define LINUXLOADER_DEBUG_DEBUG_MSGS_LABEL_VN "THÔNG BÁO GỠ LỖI"
-#define LINUXLOADER_DEBUG_BOOST_RENDER_RES_LABEL_VN "TĂNG ĐỘ PHÂN GIẢI KẾT XUẤT"
+#define LINUXLOADER_DEBUG_BOOST_RENDER_RES_LABEL_VN "TĂNG ĐỘ PHÂN GIẢI Dựng hình"
 #define LINUXLOADER_DEBUG_HUMMER_FLICKER_FIX_LABEL_VN "SỬA LỖI NHẤP NHÁY HÌNH ẢNH HUMMER"
-#define LINUXLOADER_DEBUG_LGJ_RENDER_WITH_MESA_LABEL_VN "LGJ KẾT XUẤT BẰNG MESA"
+#define LINUXLOADER_DEBUG_LGJ_RENDER_WITH_MESA_LABEL_VN "LGJ Dựng hình BẰNG MESA"
 #define LINUXLOADER_DEBUG_DISABLE_BUILTIN_FONT_LABEL_VN "TẮT PHÔNG CHỮ TÍCH HỢP"
 #define LINUXLOADER_DEBUG_DISABLE_BUILTIN_LOGOS_LABEL_VN "TẮT BIỂU TRƯNG TÍCH HỢP"
 #define LINUXLOADER_DEBUG_CPU_FREQ_GHZ_LABEL_VN "TẦN SỐ CPU GHz"
